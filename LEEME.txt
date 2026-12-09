@@ -1,0 +1,44 @@
+SITIO WEB PERSONAL - Domingo César Carrascal Hernández (versión en inglés)
+
+Archivos
+  index.html   La página completa (texto, estilos e ilustraciones).
+  foto.jpg     Tu fotografía. Puedes reemplazarla por otra con el mismo nombre.
+  img-co2.jpg, img-modeling.jpg, img-biomaterials.jpg
+               Las imágenes de las tres tarjetas de investigación.
+
+PASO 1. Publicarla en internet (gratis)
+
+Opción A: GitHub Pages (recomendada: dirección estable y bien indexada)
+  1. Crea una cuenta en https://github.com . El nombre de usuario será parte
+     de la dirección; por ejemplo "dccarrascal".
+  2. Crea un repositorio PÚBLICO llamado exactamente  TU-USUARIO.github.io
+  3. Dentro del repositorio: "Add file" > "Upload files", sube TODOS los archivos
+     y foto.jpg, y pulsa "Commit changes".
+  4. En uno o dos minutos la página queda en  https://TU-USUARIO.github.io
+
+Opción B: Netlify Drop (la más rápida)
+  1. Entra a https://app.netlify.com/drop y arrastra esta carpeta.
+  2. Crea una cuenta gratuita para conservar el sitio y cambiarle el nombre.
+
+PASO 2. Que Google y otros buscadores la encuentren
+  1. Entra a https://search.google.com/search-console , agrega la dirección
+     de tu página y verifica que es tuya (el sitio te guía).
+  2. En "Inspección de URLs" pega la dirección y pulsa "Solicitar indexación".
+     Google suele tardar de unos días a un par de semanas.
+  3. Enlaza tu página desde tus perfiles: ORCID (sección "Websites"),
+     Google Académico ("Página principal"), CvLAC, ResearchGate, LinkedIn
+     y tu perfil institucional. Esos enlaces son lo que más ayuda a que
+     aparezca al buscar tu nombre.
+
+Opcional: dominio propio (por ejemplo carrascal-lab.com)
+  Se compra aparte (unos 10 a 15 USD al año) y se conecta en la
+  configuración de GitHub Pages o Netlify.
+
+Para actualizarla
+  Edita index.html con cualquier editor de texto. Cada publicación es un
+  bloque <li>...</li> en la sección "Publications": copia uno, cambia
+  título, revista y DOI, y vuelve a subir el archivo.
+
+Para cambiar las imágenes de las tarjetas
+  Reemplaza img-co2.jpg, img-modeling.jpg o img-biomaterials.jpg por otra
+  imagen con el mismo nombre (proporción 3:2) y vuelve a subirla.
