@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#143a52">
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
 <link rel="alternate" type="application/atom+xml" title="News and study material" href="/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143a52'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f0c47a'%3EDC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,6 +65,15 @@ img{max-width:100%;height:auto}
 .prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
 .prose th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .prose img{display:block;margin:0 0 18px}
+.prose figure{margin:0 0 26px}
+.prose figure img{margin:0;border:1px solid var(--line)}
+.prose figcaption{font-size:.88rem;color:var(--muted);line-height:1.5;margin-top:8px}
+.plist article.has-thumb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:640px){.plist article.has-thumb{grid-template-columns:minmax(0,1fr)}}
+.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.talk{margin-top:44px;background:var(--tint);border-top:4px solid var(--gold);padding:22px 24px}
+.prose .talk h2{font-family:var(--display);font-size:1.25rem;margin:0 0 8px}
+.talk p{margin:0}
 .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-weight:600;font-size:.95rem}
 .side{display:grid;gap:30px;font-size:.95rem}
 .side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin:0 0 12px}
@@ -111,6 +121,10 @@ img{max-width:100%;height:auto}
     {{ content }}
     {% if page.kind == 'post' %}
     {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    <section class="talk">
+      <h2>Discussion</h2>
+      <p>Questions, objections and ideas about this post are welcome. Write to <a href="mailto:dccarrascal@unibarranquilla.edu.co?subject={{ page.title | uri_escape }}">dccarrascal@unibarranquilla.edu.co</a>. With your permission, I add the most useful questions and my answers to this page.</p>
+    </section>
     <div class="pn">
       <span>{% if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>{% endif %}</span>
       <span>{% if page.next %}<a href="{{ page.next.url }}">{{ page.next.title }} →</a>{% endif %}</span>
