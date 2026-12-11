@@ -1,0 +1,21 @@
+title: Domingo César Carrascal Hernández
+description: News and study material on computational chemistry, CO₂ capture and biomaterials, by Domingo César Carrascal Hernández.
+url: https://dcesar-cmd.github.io
+baseurl: ""
+lang: en
+timezone: America/Bogota
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+exclude:
+  - LEEME.txt
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+      kind: post

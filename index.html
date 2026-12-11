@@ -85,10 +85,10 @@ h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.2vw
     <nav class="menu" aria-label="Main menu">
       <a href="#research">Research</a>
       <a href="#about">About</a>
-      <a href="#awards">Awards</a>
       <a href="#codes">Codes</a>
-      <a href="#career">Career</a>
       <a href="#publications">Publications</a>
+      <a href="https://dcesar-cmd.github.io/news/">News</a>
+      <a href="https://dcesar-cmd.github.io/materials/">Study material</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -117,6 +117,25 @@ h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.2vw
   </dl>
   <p class="src">Citation figures from Google Scholar, December 2026.</p>
 </div>
+
+<style>
+.latest{background:var(--tint);padding:44px 0}
+.latest h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:700;margin:0 0 18px}
+.latest .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:780px){.latest .row{grid-template-columns:minmax(0,1fr)}}
+.latest a.item{display:block;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:18px 20px;text-decoration:none;color:var(--ink)}
+.latest a.item:hover{box-shadow:0 8px 20px rgba(20,58,82,.12)}
+.latest .k{color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.latest b{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.4;margin-top:6px}
+.latest .all{margin:18px 0 0;font-weight:700;font-size:.9rem}
+</style>
+<section class="latest" id="latest" hidden>
+  <div class="inner">
+    <h2>Latest from the blog</h2>
+    <div class="row" id="latest-row"></div>
+    <p class="all"><a href="https://dcesar-cmd.github.io/news/">All news</a> · <a href="https://dcesar-cmd.github.io/materials/">Study material</a></p>
+  </div>
+</section>
 
 <main>
 <style>
@@ -536,7 +555,7 @@ h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.2vw
 
 <footer class="foot">
   <p>© 2026 Domingo César Carrascal Hernández · Last updated December 2026</p>
-  <p><a href="#home">Back to top</a></p>
+  <p><a href="https://dcesar-cmd.github.io/news/">News</a> · <a href="https://dcesar-cmd.github.io/materials/">Study material</a> · <a href="#home">Back to top</a></p>
 </footer>
 
 <script>
@@ -559,6 +578,19 @@ h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.2vw
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'));});});
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){apply(a.getAttribute('data-go'));});});
 })();
+</script>
+<script>
+fetch('posts.json').then(function(r){if(!r.ok){throw new Error('none');}return r.json();}).then(function(list){
+  if(!list.length){return;}
+  var row=document.getElementById('latest-row');
+  list.forEach(function(p){
+    var a=document.createElement('a');a.className='item';a.href=p.url;
+    var k=document.createElement('span');k.className='k';k.textContent=p.section+' · '+p.date;
+    var b=document.createElement('b');b.textContent=p.title;
+    a.appendChild(k);a.appendChild(b);row.appendChild(a);
+  });
+  document.getElementById('latest').hidden=false;
+}).catch(function(){});
 </script>
 </body>
 </html>

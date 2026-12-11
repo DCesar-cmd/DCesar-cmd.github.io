@@ -1,0 +1,55 @@
+---
+layout: default
+title: Panel del autor
+eyebrow: Herramientas privadas
+lead: Desde aquí publicas noticias y material de estudio. Los botones abren GitHub; solo funcionan con tu sesión iniciada.
+permalink: /admin/
+noindex: true
+sitemap: false
+---
+<div class="prose" lang="es">
+<h2>Publicar</h2>
+<ul>
+  <li><a id="n" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Nueva noticia</strong></a>: un artículo publicado, un premio, una ponencia.</li>
+  <li><a id="m" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Nuevo material de estudio</strong></a>: una guía, una lista de lecturas, apuntes de clase.</li>
+  <li><a href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/upload/main/files"><strong>Subir un archivo</strong></a>: PDF, diapositivas o imágenes para enlazar desde una entrada.</li>
+  <li><a href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Ver o editar entradas publicadas</strong></a>.</li>
+</ul>
+<h2>Cómo publicar una entrada</h2>
+<ol>
+  <li>Pulsa <strong>Nueva noticia</strong> o <strong>Nuevo material de estudio</strong>. Se abre GitHub con una plantilla lista.</li>
+  <li>Arriba, cambia el final del nombre del archivo por unas palabras del título, en minúsculas y con guiones, por ejemplo <code>2027-01-15-premio-de-investigacion.md</code>. Deja la fecha al principio y <code>.md</code> al final.</li>
+  <li>Cambia el título entre comillas y escribe el texto debajo de la segunda línea de guiones. El primer párrafo es el resumen que aparece en la lista.</li>
+  <li>Pulsa el botón verde <strong>Commit changes</strong> dos veces. En uno o dos minutos la entrada aparece en el sitio.</li>
+</ol>
+<h2>Cómo dar formato al texto</h2>
+<table>
+  <thead><tr><th>Para obtener</th><th>Escribe</th></tr></thead>
+  <tbody>
+    <tr><td>Un subtítulo</td><td><code>## Mi subtítulo</code></td></tr>
+    <tr><td><strong>Negrita</strong> y <em>cursiva</em></td><td><code>**negrita**</code> y <code>*cursiva*</code></td></tr>
+    <tr><td>Un enlace</td><td><code>[texto del enlace](https://direccion.com)</code></td></tr>
+    <tr><td>Una lista</td><td>Líneas que empiezan con <code>- </code></td></tr>
+    <tr><td>Una imagen que subiste</td><td><code>![descripción](/files/nombre.jpg)</code></td></tr>
+    <tr><td>Un PDF que subiste</td><td><code>[Descargar PDF](/files/nombre.pdf)</code></td></tr>
+    <tr><td>Una ecuación</td><td>Añade <code>math: true</code> en el encabezado y escribe <code>$$E = mc^2$$</code></td></tr>
+  </tbody>
+</table>
+<p>Para que una entrada salga en Noticias, su encabezado debe decir <code>category: news</code>; para Material de estudio, <code>category: materials</code>. Las etiquetas van en <code>tags: [tema uno, tema dos]</code>.</p>
+</div>
+<script>
+(function(){
+  var repo='https://github.com/DCesar-cmd/DCesar-cmd.github.io';
+  var d=new Date();
+  function two(n){return (n<10?'0':'')+n;}
+  var today=d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+  function tpl(cat,tags){
+    return '---\ntitle: "Escribe aquí el título"\ncategory: '+cat+'\ntags: ['+tags+']\n---\n\nEscribe aquí el primer párrafo. Es el resumen que aparece en la lista de entradas.\n\nSigue aquí con el resto del texto.\n';
+  }
+  function set(id,cat,tags,slug){
+    document.getElementById(id).href=repo+'/new/main?filename=_posts/'+today+'-'+slug+'.md&value='+encodeURIComponent(tpl(cat,tags));
+  }
+  set('n','news','publications','titulo-de-la-noticia');
+  set('m','materials','tutorial','titulo-del-material');
+})();
+</script>
