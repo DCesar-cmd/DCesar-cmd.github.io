@@ -9,12 +9,15 @@ permalink: /materials/
 {% if list.size == 0 %}<p>No study material yet.</p>{% endif %}
 <div class="plist">
 {% for p in list %}
-  <article>
+  <article{% if p.image %} class="has-thumb"{% endif %}>
+    {% if p.image %}<a class="thumb" href="{{ p.url }}"><img src="{{ p.image }}" alt="" loading="lazy"></a>{% endif %}
+    <div>
     <p class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time></p>
     <h2><a href="{{ p.url }}">{{ p.title }}</a></h2>
     <p>{{ p.excerpt | strip_html | truncatewords: 45 }}</p>
     {% if p.tags.size > 0 %}<p class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
     <a class="more" href="{{ p.url }}">Open →</a>
+    </div>
   </article>
 {% endfor %}
 </div>

@@ -10,14 +10,17 @@ sitemap: false
 <div class="prose" lang="es">
 <h2>Publicar</h2>
 <ul>
-  <li><a id="n" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Nueva noticia</strong></a>: un artículo publicado, un premio, una ponencia.</li>
+  <li><a id="a" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Noticia sobre un artículo mío</strong></a>: con resultados destacados, aportes, figuras y preguntas para la discusión.</li>
+  <li><a id="n" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Otra noticia</strong></a>: un premio, una ponencia o un evento, con su imagen destacada y sus aspectos más relevantes.</li>
   <li><a id="m" href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Nuevo material de estudio</strong></a>: una guía, una lista de lecturas, apuntes de clase.</li>
   <li><a href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/upload/main/files"><strong>Subir un archivo</strong></a>: PDF, diapositivas o imágenes para enlazar desde una entrada.</li>
   <li><a href="https://github.com/DCesar-cmd/DCesar-cmd.github.io/tree/main/_posts"><strong>Ver o editar entradas publicadas</strong></a>.</li>
 </ul>
 <h2>Cómo publicar una entrada</h2>
 <ol>
-  <li>Pulsa <strong>Nueva noticia</strong> o <strong>Nuevo material de estudio</strong>. Se abre GitHub con una plantilla lista.</li>
+  <li>Si la entrada lleva imágenes, súbelas primero con <strong>Subir un archivo</strong> y anota sus nombres.</li>
+  <li>Pulsa el tipo de entrada que quieres publicar. Se abre GitHub con una plantilla lista, con las secciones ya puestas.</li>
+  <li>Reemplaza los textos de ejemplo. En la línea <code>image:</code> pon el nombre de la imagen destacada, o borra esa línea si no hay imagen.</li>
   <li>Arriba, cambia el final del nombre del archivo por unas palabras del título, en minúsculas y con guiones, por ejemplo <code>2027-01-15-premio-de-investigacion.md</code>. Deja la fecha al principio y <code>.md</code> al final.</li>
   <li>Cambia el título entre comillas y escribe el texto debajo de la segunda línea de guiones. El primer párrafo es el resumen que aparece en la lista.</li>
   <li>Pulsa el botón verde <strong>Commit changes</strong> dos veces. En uno o dos minutos la entrada aparece en el sitio.</li>
@@ -43,13 +46,21 @@ sitemap: false
   var d=new Date();
   function two(n){return (n<10?'0':'')+n;}
   var today=d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
-  function tpl(cat,tags){
-    return '---\ntitle: "Escribe aquí el título"\ncategory: '+cat+'\ntags: ['+tags+']\n---\n\nEscribe aquí el primer párrafo. Es el resumen que aparece en la lista de entradas.\n\nSigue aquí con el resto del texto.\n';
+  function head(cat,tags){
+    return '---\ntitle: "Escribe aquí el título"\ncategory: '+cat+'\ntags: ['+tags+']\nimage: /files/nombre-de-la-imagen.jpg\n---\n\n';
   }
-  function set(id,cat,tags,slug){
-    document.getElementById(id).href=repo+'/new/main?filename=_posts/'+today+'-'+slug+'.md&value='+encodeURIComponent(tpl(cat,tags));
+  var fig='<figure>\n<img src="/files/nombre-de-la-imagen.jpg" alt="Describe la imagen">\n<figcaption>Figura 1. Explica qué muestra la imagen y de dónde proviene.</figcaption>\n</figure>\n\n';
+  var T={
+    a: head('news','publications')+'Primer párrafo: el hallazgo principal en una o dos frases. Es el resumen que aparece en la lista.\n\n## The question\n\nQué problema aborda el artículo y por qué importa.\n\n## Key results\n\n- Resultado 1, con su cifra.\n- Resultado 2.\n- Resultado 3.\n\n## What this work contributes\n\nQué aporta de nuevo frente a lo que ya se sabía.\n\n## Figures\n\n'+fig+'## Questions for discussion\n\n- Una pregunta abierta para los lectores.\n- Otra pregunta.\n\n## Reference\n\nAutores. *Revista*, año, volumen, página. [doi.org/...](https://doi.org/...)\n',
+    n: head('news','events')+'Primer párrafo: qué pasó, cuándo y dónde. Es el resumen que aparece en la lista.\n\n'+fig+'## Highlights\n\n- Aspecto relevante 1.\n- Aspecto relevante 2.\n\n## Why it matters\n\nExplica la importancia para tu trabajo o para el área.\n\n## Questions for discussion\n\n- Una pregunta abierta para los lectores.\n',
+    m: head('materials','tutorial')+'Primer párrafo: para quién es este material y qué aprenderá. Es el resumen que aparece en la lista.\n\n## Contenido\n\nEscribe aquí el material o enlaza el archivo: [Descargar PDF](/files/nombre.pdf)\n'
+  };
+  function set(id,slug){
+    var el=document.getElementById(id);
+    if(el){el.href=repo+'/new/main?filename=_posts/'+today+'-'+slug+'.md&value='+encodeURIComponent(T[id]);}
   }
-  set('n','news','publications','titulo-de-la-noticia');
-  set('m','materials','tutorial','titulo-del-material');
+  set('a','articulo-titulo-corto');
+  set('n','titulo-de-la-noticia');
+  set('m','titulo-del-material');
 })();
 </script>
