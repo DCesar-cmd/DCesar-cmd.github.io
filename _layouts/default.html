@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Domingo César Carrascal Hernández</title>
+<meta name="description" content="{{ page.description | default: page.lead | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 | escape }}">
+<meta name="author" content="Domingo César Carrascal Hernández">
+<meta name="theme-color" content="#143a52">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="News and study material" href="/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143a52'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f0c47a'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--band:#143a52;--deep:#0e2c40;--bg:#ffffff;--tint:#f4f1ea;--ink:#22282c;--muted:#636c72;--line:#e2ddd2;--link:#1c5f86;--gold:#c8963e;--gold-soft:#f0c47a;
+--display:"Libre Caslon Text",Georgia,"Times New Roman",serif;--body:"Figtree","Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;margin:0}
+img{max-width:100%;height:auto}
+.inner{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.top .inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:54px}
+.brand{color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1rem;white-space:nowrap}
+.brand span{color:var(--gold-soft)}
+.menu{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.menu::-webkit-scrollbar{display:none}
+.menu a{color:#fff;text-decoration:none;text-transform:uppercase;font-weight:700;font-size:.78rem;letter-spacing:.09em;padding:17px 0 13px;border-bottom:3px solid transparent;white-space:nowrap;opacity:.9}
+.menu a:hover,.menu a.on{border-bottom-color:var(--gold);opacity:1}
+.band{background-color:var(--band);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cpath d='M28 0L56 16V48L28 64L0 48V16ZM28 64V96' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");color:#fff;padding:52px 0 46px}
+.band .eyebrow{margin:0 0 12px;color:var(--gold-soft);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.band .eyebrow a{color:var(--gold-soft)}
+.band h1{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.18;max-width:22em}
+.band .lead{margin:14px 0 0;font-size:1.08rem;max-width:40em;opacity:.9}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;padding-top:52px;padding-bottom:72px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+.plist{display:grid;gap:26px}
+.plist article{border:1px solid var(--line);border-left:4px solid var(--gold);padding:22px 24px 20px;background:#fff}
+.plist .meta{margin:0 0 4px;color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.plist h2{font-family:var(--display);font-size:1.35rem;line-height:1.35}
+.plist h2 a{color:var(--ink);text-decoration:none}
+.plist h2 a:hover{color:var(--link);text-decoration:underline}
+.plist p{margin:10px 0 0}
+.more{display:inline-block;margin-top:12px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.more:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.tags span{background:var(--tint);border:1px solid var(--line);border-radius:3px;padding:2px 9px;font-size:.82rem;color:var(--muted)}
+.prose{max-width:68ch}
+.prose>*:first-child{margin-top:0}
+.prose p,.prose ul,.prose ol{margin:0 0 18px}
+.prose h2{font-family:var(--display);font-size:1.5rem;line-height:1.3;margin:38px 0 14px}
+.prose h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px}
+.prose li{margin-bottom:6px}
+.prose blockquote{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--gold);color:var(--muted)}
+.prose code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:3px}
+.prose pre{background:var(--deep);color:#e9f0f3;padding:16px 18px;overflow-x:auto;font-size:.88rem;line-height:1.55;margin:0 0 18px}
+.prose pre code{background:none;padding:0;color:inherit}
+.prose table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:.95rem;display:block;overflow-x:auto}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.prose th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.prose img{display:block;margin:0 0 18px}
+.pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-weight:600;font-size:.95rem}
+.side{display:grid;gap:30px;font-size:.95rem}
+.side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin:0 0 12px}
+.me{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 12%;border:3px solid var(--gold-soft)}
+.me b{font-family:var(--display);line-height:1.3}
+.side p{margin:0;color:var(--muted);line-height:1.6}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.side li{line-height:1.4}
+.side small{color:var(--muted)}
+.foot{background:var(--deep);color:#fff;text-align:center;padding:30px 24px;font-size:.9rem}
+.foot a{color:#fff}
+.foot p{margin:0 0 6px;opacity:.9}
+</style>
+</head>
+<body>
+{% assign news = site.posts | where_exp: "p", "p.categories contains 'news'" %}
+{% assign mats = site.posts | where_exp: "p", "p.categories contains 'materials'" %}
+<header class="top">
+  <div class="inner">
+    <a class="brand" href="/">D. C. <span>Carrascal-Hernández</span></a>
+    <nav class="menu" aria-label="Main menu">
+      <a href="/">Home</a>
+      <a href="/#research">Research</a>
+      <a href="/#publications">Publications</a>
+      <a href="/news/"{% if page.url == '/news/' or page.categories contains 'news' %} class="on"{% endif %}>News</a>
+      <a href="/materials/"{% if page.url == '/materials/' or page.categories contains 'materials' %} class="on"{% endif %}>Study material</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="band">
+  <div class="inner">
+    {% if page.kind == 'post' %}
+    <p class="eyebrow">{% if page.categories contains 'materials' %}<a href="/materials/">Study material</a>{% else %}<a href="/news/">News</a>{% endif %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+    {% elsif page.eyebrow %}
+    <p class="eyebrow">{{ page.eyebrow }}</p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</div>
+<div class="inner wrap">
+  <main{% if page.kind == 'post' %} class="prose"{% endif %}>
+    {{ content }}
+    {% if page.kind == 'post' %}
+    {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    <div class="pn">
+      <span>{% if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>{% endif %}</span>
+      <span>{% if page.next %}<a href="{{ page.next.url }}">{{ page.next.title }} →</a>{% endif %}</span>
+    </div>
+    {% endif %}
+  </main>
+  <aside class="side">
+    <section>
+      <h2>About the author</h2>
+      <div class="me"><img src="/foto.jpg" alt="Portrait of Domingo César Carrascal Hernández" width="64" height="64"><b>Domingo César Carrascal Hernández</b></div>
+      <p>Chemist, M.Sc. Researcher and lecturer at Institución Universitaria de Barranquilla, Colombia. I work on computational chemistry, CO₂ capture and biomaterials. <a href="/#about">More about me</a></p>
+    </section>
+    <section>
+      <h2>Sections</h2>
+      <ul>
+        <li><a href="/news/">News</a> <small>({{ news.size }})</small></li>
+        <li><a href="/materials/">Study material</a> <small>({{ mats.size }})</small></li>
+      </ul>
+    </section>
+    {% if site.posts.size > 0 %}
+    <section>
+      <h2>Latest posts</h2>
+      <ul>
+        {% for p in site.posts limit:5 %}<li><a href="{{ p.url }}">{{ p.title }}</a><br><small>{{ p.date | date: "%B %-d, %Y" }}</small></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if site.tags.size > 0 %}
+    <section>
+      <h2>Topics</h2>
+      <p class="tags" style="margin:0">{% for tag in site.tags %}<span>{{ tag[0] }} ({{ tag[1].size }})</span>{% endfor %}</p>
+    </section>
+    {% endif %}
+    {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+    {% if by_year.size > 0 %}
+    <section>
+      <h2>Archive</h2>
+      <ul>{% for y in by_year %}<li>{{ y.name }} <small>({{ y.items.size }} posts)</small></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    <section>
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="https://orcid.org/0000-0002-1677-6001">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=cjwdvzoAAAAJ&hl=en">Google Scholar</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+<footer class="foot">
+  <p>© {{ site.time | date: "%Y" }} Domingo César Carrascal Hernández</p>
+  <p><a href="/">Home</a> · <a href="/news/">News</a> · <a href="/materials/">Study material</a></p>
+</footer>
+{% if page.math %}<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" async></script>{% endif %}
+</body>
+</html>
