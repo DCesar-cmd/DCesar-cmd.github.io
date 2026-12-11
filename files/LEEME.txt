@@ -1,0 +1,2 @@
+Carpeta para los archivos que enlazas desde las entradas del blog: PDF, diapositivas e imágenes.
+Un archivo llamado apuntes.pdf queda disponible en https://dcesar-cmd.github.io/files/apuntes.pdf
