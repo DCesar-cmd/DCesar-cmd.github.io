@@ -74,6 +74,7 @@ img{max-width:100%;height:auto}
 .talk{margin-top:44px;background:var(--tint);border-top:4px solid var(--gold);padding:22px 24px}
 .prose .talk h2{font-family:var(--display);font-size:1.25rem;margin:0 0 8px}
 .talk p{margin:0}
+.talk .giscus{margin-top:18px}
 .pn{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-weight:600;font-size:.95rem}
 .side{display:grid;gap:30px;font-size:.95rem}
 .side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin:0 0 12px}
@@ -123,7 +124,9 @@ img{max-width:100%;height:auto}
     {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
     <section class="talk">
       <h2>Discussion</h2>
-      <p>Questions, objections and ideas about this post are welcome. Write to <a href="mailto:dccarrascal@unibarranquilla.edu.co?subject={{ page.title | uri_escape }}">dccarrascal@unibarranquilla.edu.co</a>. With your permission, I add the most useful questions and my answers to this page.</p>
+      <p>Comments are open: sign in with a GitHub account to ask a question or reply. You can also write to <a href="mailto:dccarrascal@unibarranquilla.edu.co?subject={{ page.title | uri_escape }}">dccarrascal@unibarranquilla.edu.co</a>.</p>
+      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js" data-repo="DCesar-cmd/DCesar-cmd.github.io" data-repo-id="R_kgDOWM6GYQ" data-category="Announcements" data-category-id="DIC_kwDOWM6GYc4DNQgL" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
     </section>
     <div class="pn">
       <span>{% if page.previous %}<a href="{{ page.previous.url }}">← {{ page.previous.title }}</a>{% endif %}</span>
